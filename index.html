@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSRL Official Sporting Code — Championship Sportscar Racing League</title>
+<meta name="description" content="The single sporting law for CSRL on Gran Turismo 7: driving standards, the penalty system, the ticket system, and how outcomes are decided.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0c; --panel:#121216; --panel2:#17171d; --line:#26262e;
+    --text:#f2f2f5; --muted:#b9b9c4; --faint:#8a8a96;
+    --lime:#ccff00; --lime-dim:rgba(204,255,0,.12);
+    --red:#f87171; --amber:#fbbf24; --blue:#93c5fd; --green:#4ade80;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Barlow',system-ui,sans-serif;font-size:18px;line-height:1.55}
+  a{color:var(--lime)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+  /* Header */
+  header.hero{border-bottom:1px solid var(--line);background:
+    radial-gradient(900px 340px at 85% -60px, rgba(204,255,0,.09), transparent 60%),
+    linear-gradient(180deg,#101014, #0a0a0c)}
+  .hero-in{padding:54px 0 40px}
+  .wordmark{font-family:'Anton';font-size:30px;letter-spacing:3px}
+  .wordmark .lime{color:var(--lime)}
+  .wordmark .sub{display:block;font-family:'Barlow';font-weight:600;font-size:14px;letter-spacing:5px;color:var(--muted);margin-top:4px}
+  h1.title{font-family:'Anton';font-size:clamp(44px,7.5vw,84px);line-height:.98;letter-spacing:1px;margin-top:28px;transform:skewX(-4deg)}
+  h1.title .lime{color:var(--lime)}
+  .tagline{margin-top:14px;font-size:clamp(18px,2.6vw,23px);font-weight:500;color:var(--muted);max-width:760px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 16px;font-size:15px;font-weight:600;letter-spacing:.4px;color:var(--muted)}
+  .chip b{color:var(--text)}
+  .chip.live{border-color:rgba(204,255,0,.45);color:var(--lime);background:var(--lime-dim)}
+
+  /* At a glance */
+  .glance{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:34px 0 6px}
+  .g-card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--lime);border-radius:6px;padding:18px 18px 14px}
+  .g-card .big{font-family:'Anton';font-size:34px;line-height:1;letter-spacing:.5px}
+  .g-card .lbl{font-weight:700;font-size:15px;letter-spacing:2px;margin-top:7px}
+  .g-card .txt{font-size:15.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+
+  /* Layout */
+  .layout{display:grid;grid-template-columns:264px 1fr;gap:44px;padding:38px 0 70px;align-items:start}
+  nav.toc{position:sticky;top:22px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px 20px 14px}
+  nav.toc .toc-h{font-family:'Anton';font-size:17px;letter-spacing:2px;color:var(--lime);margin-bottom:12px}
+  nav.toc a{display:flex;gap:10px;color:var(--muted);text-decoration:none;font-weight:600;font-size:16.5px;padding:7px 8px;border-radius:5px;line-height:1.3}
+  nav.toc a:hover{background:var(--panel2);color:var(--text)}
+  nav.toc a .n{color:var(--lime);font-family:'Anton';font-size:14px;min-width:22px;padding-top:2px}
+  nav.toc .toc-note{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:14.5px;color:var(--faint);line-height:1.45}
+
+  main{min-width:0}
+  section{margin-bottom:52px;scroll-margin-top:24px}
+  .sec-head{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:18px}
+  .sec-num{font-family:'Anton';font-size:30px;color:var(--lime);line-height:1}
+  h2{font-family:'Anton';font-size:clamp(26px,3.6vw,36px);letter-spacing:1px;font-weight:400}
+  .sec-intro{color:var(--muted);font-size:18.5px;margin-bottom:14px;max-width:70ch}
+  article.rule{display:flex;gap:14px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+  article.rule:last-child{border-bottom:none}
+  .rnum{font-weight:700;color:var(--lime);min-width:38px;font-size:16px;padding-top:3px;letter-spacing:.5px}
+  .rule p{max-width:72ch}
+  .rule p b{color:#fff}
+  .rule .head{font-weight:700;color:#fff}
+
+  .callout{border:1px solid rgba(204,255,0,.4);background:var(--lime-dim);border-radius:8px;padding:18px 22px;margin:18px 0}
+  .callout .c-h{font-family:'Anton';letter-spacing:1.5px;font-size:19px;color:var(--lime);margin-bottom:5px}
+  .callout p{color:#eef3d6;max-width:72ch}
+  .warn{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08)}
+  .warn .c-h{color:var(--red)}
+  .warn p{color:#f3dede}
+
+  table{width:100%;border-collapse:collapse;margin:16px 0 8px;font-size:17px;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  th{font-family:'Barlow';text-align:left;font-size:14px;letter-spacing:2px;color:var(--faint);padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel2)}
+  td{padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td.pts{font-family:'Anton';font-size:19px;color:var(--lime);white-space:nowrap}
+  .lvl{font-family:'Anton';letter-spacing:1px;font-size:18px;white-space:nowrap}
+  .lvl.warn-l{color:var(--amber)} .lvl.minor-l{color:var(--blue)} .lvl.major-l{color:#fb923c} .lvl.severe-l{color:var(--red)}
+
+  .steps{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch;margin:18px 0}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+  .step .when{font-family:'Anton';color:var(--lime);font-size:21px;letter-spacing:.5px}
+  .step .what{font-weight:700;margin-top:4px}
+  .step .txt{color:var(--muted);font-size:15.5px;line-height:1.4;margin-top:2px}
+  .arrow{align-self:center;font-size:24px;color:var(--faint)}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--faint);font-size:15.5px}
+  footer .f-title{font-family:'Anton';color:var(--text);letter-spacing:2px;font-size:18px;margin-bottom:6px}
+  footer .f-title .lime{color:var(--lime)}
+
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr;gap:8px}
+    nav.toc{position:static}
+    .glance{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:1fr}
+    .arrow{transform:rotate(90deg);justify-self:center}
+  }
+  @media (max-width:520px){ .glance{grid-template-columns:1fr} body{font-size:17px} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <div class="wordmark"><span class="lime">CSRL</span><span class="sub">CHAMPIONSHIP SPORTSCAR RACING LEAGUE · GRAN TURISMO 7</span></div>
+    <h1 class="title">OFFICIAL<br>SPORTING <span class="lime">CODE</span></h1>
+    <p class="tagline">One sporting law for the whole league — the driving standard, the penalty system, the ticket system, and how outcomes are decided. Series formats, calendars, cars and points values live in each series guide. Where a guide and this Code disagree, <b style="color:#fff">this Code governs</b>.</p>
+    <div class="meta">
+      <span class="chip live">● LIVE OFFICIAL COPY</span>
+      <span class="chip">Version <b>2.0</b></span>
+      <span class="chip">Effective <b>December 19, 2026</b></span>
+      <span class="chip">Admins <b>Shredda · Kainel · JDMSnob</b></span>
+      <span class="chip">Platform <b>Gran Turismo 7 (PlayStation)</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="glance">
+    <div class="g-card"><div class="big">24 HRS</div><div class="lbl">TO FILE A TICKET</div><div class="txt">After the race ends. Late tickets are not heard.</div></div>
+    <div class="g-card"><div class="big">VIDEO</div><div class="lbl">EVIDENCE REQUIRED</div><div class="txt">Clip or replay timestamp plus a written description. No video, no ticket.</div></div>
+    <div class="g-card"><div class="big">24 HRS</div><div class="lbl">TO RESPOND</div><div class="txt">The reported driver gets a full day to give their side.</div></div>
+    <div class="g-card"><div class="big">+24 HRS</div><div class="lbl">DECISION PUBLISHED</div><div class="txt">Within a day of the response window closing. Results are provisional until then.</div></div>
+  </div>
+
+  <div class="layout">
+    <nav class="toc">
+      <div class="toc-h">CONTENTS</div>
+      <a href="#standard"><span class="n">1</span>The Standard</a>
+      <a href="#driving"><span class="n">2</span>Driving Standards</a>
+      <a href="#crb"><span class="n">3</span>Clean Race Bonus</a>
+      <a href="#fault"><span class="n">4</span>Incidents &amp; Fault</a>
+      <a href="#penalties"><span class="n">5</span>The Penalty System</a>
+      <a href="#points"><span class="n">6</span>Driver Incident Points</a>
+      <a href="#tickets"><span class="n">7</span>The Ticket System</a>
+      <a href="#outcomes"><span class="n">8</span>Outcomes</a>
+      <a href="#appeals"><span class="n">9</span>Appeals</a>
+      <a href="#authority"><span class="n">10</span>Authority &amp; Amendments</a>
+      <div class="toc-note">Every section is linkable — stewards can post a link straight to the rule that applies, e.g. <span style="color:var(--muted)">…/csrl-sporting-code/#tickets</span></div>
+    </nav>
+
+    <main>
+      <section id="standard">
+        <div class="sec-head"><div class="sec-num">01</div><h2>THE STANDARD</h2></div>
+        <div class="callout">
+          <div class="c-h">THE GOLDEN RULE</div>
+          <p><b>Race hard, race clean, leave racing room — a full car's width once a rival is alongside.</b> That standard runs every night, in every CSRL series.</p>
+        </div>
+        <article class="rule"><div class="rnum">1.2</div><p>CSRL is a community league. The driver you battle tonight is the rival, teammate, and recruiter you need next week. Avoidable contact that ruins another driver's race is always reviewable.</p></article>
+        <article class="rule"><div class="rnum">1.3</div><p><span class="head">GT7's penalties are the game's, not the league's.</span> A GT7-issued penalty does not by itself prove fault, and the absence of one does not prove innocence. Stewards judge incidents on the replay, under this Code.</p></article>
+      </section>
+
+      <section id="driving">
+        <div class="sec-head"><div class="sec-num">02</div><h2>DRIVING STANDARDS</h2></div>
+        <article class="rule"><div class="rnum">2.1</div><p><span class="head">Defending.</span> One defensive move per straight. No weaving, and no reactionary blocking once the attacking driver has committed. When a rival's front bumper is alongside your rear axle, they are alongside — leave at least one car's width.</p></article>
+        <article class="rule"><div class="rnum">2.2</div><p><span class="head">Overtaking.</span> The attacking driver must complete the pass without contact. A dive-bomb from more than one car length back that forces the lead driver to evade is the attacker's fault if contact occurs. If contact with another car gains you a position, give the position back.</p></article>
+        <article class="rule"><div class="rnum">2.3</div><p><span class="head">Track limits.</span> Track limits are as GT7 defines them. A pass completed off track must be conceded immediately — return the position.</p></article>
+        <article class="rule"><div class="rnum">2.4</div><p><span class="head">Blue flags &amp; lapped traffic.</span> Hold a predictable line and let the leaders through at the next safe straight. Do not defend against the leaders, and do not dive off the track to get out of the way. A lapped driver may unlap themselves with a safe overtake, but causing an incident while unlapping draws a harsher penalty.</p></article>
+        <article class="rule"><div class="rnum">2.5</div><p><span class="head">Starts &amp; Lap 1.</span> No jump starts, and no lagging back to slingshot the start. Lap 1 is the highest-risk lap of the night — cold tires, crowded mirrors. Extra patience is mandatory, and avoidable Lap 1 contact draws upgraded penalties (Section 5).</p></article>
+        <article class="rule"><div class="rnum">2.6</div><p><span class="head">Pit lane.</span> Respect the pit blend lines. No cutting pit entry or exit to gain time, and no blocking in the pit lane.</p></article>
+        <article class="rule"><div class="rnum">2.7</div><p><span class="head">Rejoining.</span> Rejoin safely: check the radar and minimap, re-enter at low speed, off the racing line. After an unsafe rejoin you have no right of way until the apex of the following corner.</p></article>
+        <div class="callout warn">
+          <div class="c-h">NEVER — IN ANY SESSION</div>
+          <p>No intentional wrecking, brake-checking, retaliation, or using another car as a brake — in races, qualifying, practice, or post-race. Retaliation is treated the same as the original offense, and usually worse. <span style="color:#f3dede">(§2.8)</span></p>
+        </div>
+        <article class="rule"><div class="rnum">2.9</div><p><span class="head">Communications.</span> During a race, voice and text chat are for race calls ("passing left," "pitting in"). No profanity directed at another driver and no hate speech — the CSRL Server Rules apply in every lobby.</p></article>
+      </section>
+
+      <section id="crb">
+        <div class="sec-head"><div class="sec-num">03</div><h2>CLEAN RACE BONUS</h2></div>
+        <p class="sec-intro">The league-wide GT7 standard. Each series guide sets what the bonus is worth in points — the standard for earning it never changes.</p>
+        <article class="rule"><div class="rnum">3.1</div><p>The Clean Race Bonus (CRB) is earned by finishing a race with <b>zero GT7-issued penalties</b>.</p></article>
+        <article class="rule"><div class="rnum">3.2</div><p>The CRB is claimed by screenshot posted in the series' CRB channel <b>within 1 hour of race end</b>. Late claims do not count.</p></article>
+        <article class="rule"><div class="rnum">3.3</div><p>The CRB is a reward for clean racing, not a penalty tier. Losing it does not imply fault for any incident.</p></article>
+      </section>
+
+      <section id="fault">
+        <div class="sec-head"><div class="sec-num">04</div><h2>INCIDENTS &amp; FAULT</h2></div>
+        <article class="rule"><div class="rnum">4.1</div><p><span class="head">Racing incident.</span> Where no driver is predominantly at fault, the incident is a racing incident and no penalty is given.</p></article>
+        <article class="rule"><div class="rnum">4.2</div><p><span class="head">Avoidable contact.</span> Contact a driver could reasonably have avoided is that driver's fault, whether or not GT7 penalized it.</p></article>
+        <article class="rule"><div class="rnum">4.3</div><p><span class="head">Giving it back (self-governing).</span> Cleanly giving a position back on track nullifies the penalty for contact that cost that position. This does not protect a driver whose contact caused damage or a DNF — stewards may still act on those.</p></article>
+        <article class="rule"><div class="rnum">4.4</div><p><span class="head">Owning it.</span> Returning a position or self-reporting your own fault before a ticket is filed is mitigating, and usually caps the outcome at a warning or a minor penalty.</p></article>
+      </section>
+
+      <section id="penalties">
+        <div class="sec-head"><div class="sec-num">05</div><h2>THE PENALTY SYSTEM</h2></div>
+        <p class="sec-intro">Penalties are educational first, and punitive for repeat or intentional conduct. Stewards apply this ladder — the same on every night of the week.</p>
+        <table>
+          <tr><th>Level</th><th>Typical conduct</th><th>Outcome range</th></tr>
+          <tr><td class="lvl warn-l">WARNING</td><td>Careless move, minor contact, no position change</td><td>Recorded Discord warning; noted for repeat tracking</td></tr>
+          <tr><td class="lvl minor-l">MINOR</td><td>Avoidable contact causing a position loss; unsafe rejoin</td><td>Position swap / place penalty; loss of CRB; points deduction</td></tr>
+          <tr><td class="lvl major-l">MAJOR</td><td>Avoidable contact causing DNF-level damage; fault in a Lap 1 pile-up; blocking that causes a crash</td><td>Race disqualification, or a grid penalty next round; points docked</td></tr>
+          <tr><td class="lvl severe-l">SEVERE</td><td>Intentional wrecking, retaliation, hate speech</td><td>Round disqualification, suspension, or removal from the series and the Discord</td></tr>
+        </table>
+        <article class="rule"><div class="rnum">5.1</div><p><span class="head">The stewards' menu.</span> Any of the following may be applied, alone or combined, as the incident warrants: a recorded warning · a post-race position swap or place penalty · loss of the Clean Race Bonus · a points deduction · a grid penalty (places) at the next round · a Back of Grid start at the next round · a race disqualification (0 points, all bonuses lost) · a round suspension · removal from the series.</p></article>
+        <article class="rule"><div class="rnum">5.2</div><p><span class="head">Escalation.</span> Two minor penalties within any three rounds escalate to a major. Stewards keep each driver's record privately; a driver may request their own record at any time.</p></article>
+        <article class="rule"><div class="rnum">5.3</div><p><span class="head">No live penalties.</span> Stewards do not hand out penalties during a race, except an admin safety call in voice chat (for example, ordering a damaged car to park it). Everything else is decided post-race, through the ticket system (Section 7).</p></article>
+        <article class="rule"><div class="rnum">5.4</div><p><span class="head">Parking it.</span> Sitting in the pits for more than 3 laps is a DNF and scores 0 points, in every CSRL series.</p></article>
+      </section>
+
+      <section id="points">
+        <div class="sec-head"><div class="sec-num">06</div><h2>DRIVER INCIDENT POINTS</h2></div>
+        <p class="sec-intro">Every penalty also carries Driver Incident Points, tracked across all CSRL series. Points are how repeat conduct is caught and escalated — automatically, the same for everyone.</p>
+        <table>
+          <tr><th>Offense</th><th style="text-align:right">Points</th></tr>
+          <tr><td>Written warning</td><td class="pts" style="text-align:right">1</td></tr>
+          <tr><td>Avoidable contact</td><td class="pts" style="text-align:right">2</td></tr>
+          <tr><td>Dive-bomb (avoidable)</td><td class="pts" style="text-align:right">2</td></tr>
+          <tr><td>Blocking</td><td class="pts" style="text-align:right">2</td></tr>
+          <tr><td>Unsafe rejoin</td><td class="pts" style="text-align:right">2</td></tr>
+          <tr><td>Ignoring blue flags</td><td class="pts" style="text-align:right">2</td></tr>
+          <tr><td>Causing a collision</td><td class="pts" style="text-align:right">3</td></tr>
+          <tr><td>Unsportsmanlike conduct</td><td class="pts" style="text-align:right">5</td></tr>
+          <tr><td>Abuse toward officials</td><td class="pts" style="text-align:right">5</td></tr>
+          <tr><td>Intentional contact</td><td class="pts" style="text-align:right">8</td></tr>
+        </table>
+        <table>
+          <tr><th>Accumulated total</th><th>Automatic outcome</th></tr>
+          <tr><td class="pts">6 PTS</td><td>Official warning</td></tr>
+          <tr><td class="pts">10 PTS</td><td>5-place grid penalty</td></tr>
+          <tr><td class="pts">15 PTS</td><td>One-race suspension</td></tr>
+          <tr><td class="pts">20 PTS</td><td>Review for removal from the championship</td></tr>
+        </table>
+        <article class="rule"><div class="rnum">6.1</div><p><span class="head">Clean racing pays.</span> One point is removed for every three consecutive clean rounds a driver completes.</p></article>
+      </section>
+
+      <section id="tickets">
+        <div class="sec-head"><div class="sec-num">07</div><h2>THE TICKET SYSTEM</h2></div>
+        <p class="sec-intro">All incident reviews run through private tickets in the CSRL Discord. Nothing is argued in public channels.</p>
+        <article class="rule"><div class="rnum">7.1</div><p><span class="head">File a ticket.</span> Incidents are reported through the series' ticket system in the CSRL Discord. Any driver involved in, or directly affected by, an incident may file. Stewards and admins may also open a review on their own, with no ticket filed.</p></article>
+        <article class="rule"><div class="rnum">7.2</div><p><span class="head">Deadline.</span> Tickets must be filed <b>within 24 hours of the race ending</b>. Late tickets are not heard.</p></article>
+        <article class="rule"><div class="rnum">7.3</div><p><span class="head">Evidence.</span> Every ticket requires <b>video or replay evidence plus a written description</b>: the round, race, lap, turn, drivers involved, and the clip or replay timestamp. No video, no ticket.</p></article>
+        <article class="rule"><div class="rnum">7.4</div><p><span class="head">One ticket per incident.</span> Do not argue the incident in public channels while it is under review.</p></article>
+        <article class="rule"><div class="rnum">7.5</div><p><span class="head">The defender's response.</span> The reported driver is notified by the stewards and has <b>24 hours to respond</b> with their account and any evidence of their own.</p></article>
+        <article class="rule"><div class="rnum">7.6</div><p><span class="head">DNF rule.</span> A driver who did not finish the race forfeits the right to request a review of that race.</p></article>
+        <article class="rule"><div class="rnum">7.7</div><p><span class="head">Ticket conduct.</span> Keep tickets professional. Harassment inside a ticket can itself draw a suspension, and frivolous tickets can draw a warning.</p></article>
+      </section>
+
+      <section id="outcomes">
+        <div class="sec-head"><div class="sec-num">08</div><h2>OUTCOMES</h2></div>
+        <div class="steps">
+          <div class="step"><div class="when">WITHIN 24 HRS</div><div class="what">Ticket filed</div><div class="txt">Video evidence + description, from the end of the race.</div></div>
+          <div class="arrow">→</div>
+          <div class="step"><div class="when">24 HRS</div><div class="what">Defender responds</div><div class="txt">The reported driver gives their account and evidence.</div></div>
+          <div class="arrow">→</div>
+          <div class="step"><div class="when">WITHIN 24 HRS</div><div class="what">Decision published</div><div class="txt">After the response window closes. Fault, penalty, and points adjustments stated.</div></div>
+        </div>
+        <article class="rule"><div class="rnum">8.1</div><p><span class="head">Provisional results.</span> Race results are provisional until the ticket window closes and all reviews are decided.</p></article>
+        <article class="rule"><div class="rnum">8.3</div><p><span class="head">Decisions.</span> Stewards decide by majority. Every decision states the fault found, the penalty (if any), and the points or standings adjustments that follow. Penalties are applied to the results and standings before they become final.</p></article>
+        <article class="rule"><div class="rnum">8.4</div><p><span class="head">No self-judging.</span> A steward who was involved in an incident does not rule on it.</p></article>
+        <article class="rule"><div class="rnum">8.5</div><p><span class="head">Scoring errors.</span> Report a scoring error within 48 hours of the standings being published. Later corrections require admin approval.</p></article>
+      </section>
+
+      <section id="appeals">
+        <div class="sec-head"><div class="sec-num">09</div><h2>APPEALS</h2></div>
+        <article class="rule"><div class="rnum">9.1</div><p>One appeal per decision, filed <b>within 24 hours</b> of the decision being published.</p></article>
+        <article class="rule"><div class="rnum">9.2</div><p>Appeals are heard on <b>new evidence only</b> — a different angle or clip that was not part of the original ticket.</p></article>
+        <article class="rule"><div class="rnum">9.3</div><p>The appeal decision is final.</p></article>
+      </section>
+
+      <section id="authority">
+        <div class="sec-head"><div class="sec-num">10</div><h2>AUTHORITY &amp; AMENDMENTS</h2></div>
+        <article class="rule"><div class="rnum">10.1</div><p>League admins may amend this Code mid-season for safety or clarity, with 24 hours' notice in the CSRL Discord. Points-system changes never apply retroactively, unless correcting a scoring error.</p></article>
+        <article class="rule"><div class="rnum">10.2</div><p>Once the appeal window closes, decisions under this Code are final.</p></article>
+        <article class="rule"><div class="rnum">10.3</div><p>Off-track conduct in all league spaces is governed by the <b>CSRL Server Rules</b>, which form part of this Code.</p></article>
+        <div class="callout">
+          <div class="c-h">RACE THE NIGHT, RESPECT THE SEASON</div>
+          <p>Show up, race clean, and the championship takes care of itself.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="f-title"><span class="lime">CSRL</span> — OFFICIAL SPORTING CODE</div>
+    <p>Championship Sportscar Racing League · Version 2.0 · Effective December 19, 2026 · Admins: Shredda, Kainel &amp; JDMSnob</p>
+    <p style="margin-top:6px">This page is the live official copy — the version at this link is always current. Series formats, calendars, cars and points values live in each series guide.</p>
+  </div>
+</footer>
+
+</body>
+</html>
